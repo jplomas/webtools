@@ -14,7 +14,8 @@ export function replaceScript(html, scriptFilename, scriptCode) {
   const f = scriptFilename.replaceAll('.', '\\.')
   const reScript = new RegExp(`<script([^>]*?) src="(?:[^"]*?/)?${f}"([^>]*)></script>`)
   // Escape anything that could close the script element early.
-  const code = scriptCode.replace(/"?__VITE_PRELOAD__"?/g, 'void 0').replace(/<(\/script>|!--)/g, '\\x3C$1')
+  // Vite 8.4 appends a 32-character hash to its preload marker.
+  const code = scriptCode.replace(/"?__VITE_PRELOAD__(?:[\da-f]{32})?"?/g, 'void 0').replace(/<(\/script>|!--)/g, '\\x3C$1')
   return html.replace(reScript, (_, beforeSrc, afterSrc) => `<script${beforeSrc}${afterSrc}>${code.trim()}</script>`)
 }
 

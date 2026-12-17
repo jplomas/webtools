@@ -4,8 +4,8 @@ import { inlineBundle, replaceCss, replaceScript } from '../scripts/vite-plugin-
 
 test('replaceScript inlines the matching script and neutralises closing tags', () => {
   const html = '<head><script type="module" crossorigin src="./index-abc.js"></script></head>'
-  const out = replaceScript(html, 'index-abc.js', 'a("</script>");b("<!--");c(__VITE_PRELOAD__)\n')
-  assert.equal(out, '<head><script type="module" crossorigin>a("\\x3C/script>");b("\\x3C!--");c(void 0)</script></head>')
+  const out = replaceScript(html, 'index-abc.js', 'a("</script>");b("<!--");c(__VITE_PRELOAD__);d(__VITE_PRELOAD__06963e9162cb98466d9c565ec6df4767)\n')
+  assert.equal(out, '<head><script type="module" crossorigin>a("\\x3C/script>");b("\\x3C!--");c(void 0);d(void 0)</script></head>')
 })
 
 test('replaceScript treats the filename literally and leaves other scripts alone', () => {
